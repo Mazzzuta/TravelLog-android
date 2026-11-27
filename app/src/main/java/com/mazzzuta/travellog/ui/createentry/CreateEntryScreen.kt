@@ -123,8 +123,10 @@ fun CreateEntryScreen(
     }
 
     val locationPermissionLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.RequestPermission()
-    ) { granted -> if (granted) viewModel.detectLocation() else viewModel.onLocationPermissionDenied() }
+        contract = ActivityResultContracts.RequestMultiplePermissions()
+    ) { grants ->
+        if (grants.values.any { it }) viewModel.detectLocation() else viewModel.onLocationPermissionDenied()
+    }
 
     Scaffold(
         snackbarHost = { SnackbarHost(snackbarHostState) },
@@ -399,9 +401,10 @@ fun CreateEntryScreen(
                 ) {
                     OutlinedButton(
                         onClick = {
-                            val hasPermission = context.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+                            val permissions = arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)
+                            val hasPermission = permissions.any { context.checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED }
                             if (hasPermission) viewModel.detectLocation()
-                            else locationPermissionLauncher.launch(Manifest.permission.ACCESS_FINE_LOCATION)
+                            else locationPermissionLauncher.launch(permissions)
                         },
                         modifier = Modifier.weight(1f).heightIn(min = 48.dp),
                         enabled = !state.isDetectingLocation
