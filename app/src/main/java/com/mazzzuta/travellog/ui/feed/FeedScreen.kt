@@ -111,8 +111,8 @@ fun FeedScreen(
                     }
                 }
                 var sortExpanded by remember { mutableStateOf(false) }
-                Box(Modifier.width(180.dp), contentAlignment = Alignment.CenterEnd) {
-                    AssistChip(modifier = Modifier.fillMaxWidth(), onClick = { sortExpanded = true },
+                Box {
+                    AssistChip(onClick = { sortExpanded = true },
                         label = { Text(state.sortOption.label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
                         trailingIcon = { Icon(Icons.Default.ArrowDropDown, contentDescription = null) })
                     DropdownMenu(expanded = sortExpanded, onDismissRequest = { sortExpanded = false }) {

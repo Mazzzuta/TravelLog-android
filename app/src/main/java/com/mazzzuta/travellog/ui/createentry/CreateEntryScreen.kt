@@ -2,6 +2,7 @@ package com.mazzzuta.travellog.ui.createentry
 
 import android.Manifest
 import android.content.pm.PackageManager
+import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
@@ -109,9 +110,11 @@ fun CreateEntryScreen(
         }
     }
 
+    var photoPickerOpen by rememberSaveable { mutableStateOf(false) }
     val photoPickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.PickMultipleVisualMedia()
     ) { uris ->
+        photoPickerOpen = false
         uris.forEach { uri ->
             try { context.contentResolver.takePersistableUriPermission(uri, android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION) }
             catch (_: SecurityException) { /* shortcut: источник не сохраняет доступ; после перезапуска потребуется повторный выбор фото. */ }
@@ -203,7 +206,13 @@ fun CreateEntryScreen(
                 }
                 item {
                     OutlinedButton(
-                        onClick = { photoPickerLauncher.launch(androidx.activity.result.PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
+                        enabled = !photoPickerOpen,
+                        onClick = {
+                            if (!photoPickerOpen) {
+                                photoPickerOpen = true
+                                photoPickerLauncher.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                            }
+                        },
                         modifier = Modifier.size(96.dp),
                         contentPadding = PaddingValues(8.dp),
                         shape = RoundedCornerShape(16.dp)
