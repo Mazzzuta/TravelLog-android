@@ -11,9 +11,9 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import com.mazzzuta.travellog.database.UserPrefs
+import com.mazzzuta.travellog.prefs.UserPrefs
 import kotlinx.coroutines.CancellationException
-import com.mazzzuta.travellog.database.UserPreferencesRepository
+import com.mazzzuta.travellog.prefs.UserPreferencesRepository
 import com.mazzzuta.travellog.navigation.TravelLogNavHost
 import com.mazzzuta.travellog.ui.theme.Palettes
 import com.mazzzuta.travellog.ui.theme.TravelLogTheme

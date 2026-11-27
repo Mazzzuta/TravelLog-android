@@ -9,6 +9,8 @@ import androidx.datastore.preferences.core.*
 import androidx.room.Room
 import androidx.test.platform.app.InstrumentationRegistry
 import com.mazzzuta.travellog.database.*
+import com.mazzzuta.travellog.prefs.UserPrefs
+import com.mazzzuta.travellog.prefs.UserPreferencesRepository
 import com.mazzzuta.travellog.di.appModule
 import com.mazzzuta.travellog.navigation.TravelLogNavHost
 import com.mazzzuta.travellog.ui.theme.*

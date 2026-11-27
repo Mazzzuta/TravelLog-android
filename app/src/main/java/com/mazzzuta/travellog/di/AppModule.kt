@@ -18,7 +18,7 @@ import com.mazzzuta.travellog.utils.PhotoStorageHelper
 import com.mazzzuta.travellog.utils.PhotoCleanup
 import com.mazzzuta.travellog.viewmodels.CreateEntryViewModel
 import com.mazzzuta.travellog.viewmodels.EntryDetailViewModel
-import com.mazzzuta.travellog.database.UserPreferencesRepository
+import com.mazzzuta.travellog.prefs.UserPreferencesRepository
 import com.mazzzuta.travellog.viewmodels.SettingsViewModel
 import com.mazzzuta.travellog.viewmodels.TripsViewModel
 import com.mazzzuta.travellog.viewmodels.StatisticsViewModel

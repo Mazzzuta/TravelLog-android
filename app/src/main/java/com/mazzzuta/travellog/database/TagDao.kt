@@ -1,7 +1,6 @@
 package com.mazzzuta.travellog.database
 
 import androidx.room.Dao
-import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
@@ -21,9 +20,6 @@ interface TagDao {
 
     @Query("DELETE FROM tags WHERE id IN (:ids)")
     suspend fun deleteTags(ids: List<Long>)
-
-    @Delete
-    suspend fun removeTagFromEntry(crossRef: EntryTagCrossRef)
 
     @Query("DELETE FROM entry_tag_cross_ref WHERE entryId = :entryId")
     suspend fun removeTagsForEntry(entryId: Long)

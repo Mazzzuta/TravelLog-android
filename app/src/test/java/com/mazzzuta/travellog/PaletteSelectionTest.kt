@@ -1,7 +1,7 @@
 package com.mazzzuta.travellog
 
-import com.mazzzuta.travellog.database.ThemeMode
-import com.mazzzuta.travellog.database.UserPrefs
+import com.mazzzuta.travellog.prefs.ThemeMode
+import com.mazzzuta.travellog.prefs.UserPrefs
 import com.mazzzuta.travellog.ui.theme.Palettes
 import org.junit.Assert.assertEquals
 import org.junit.Test

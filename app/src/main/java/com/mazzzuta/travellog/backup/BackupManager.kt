@@ -5,7 +5,7 @@ import android.graphics.BitmapFactory
 import android.net.Uri
 import androidx.room.withTransaction
 import com.mazzzuta.travellog.database.AppDatabase
-import com.mazzzuta.travellog.database.UserPreferencesRepository
+import com.mazzzuta.travellog.prefs.UserPreferencesRepository
 import com.mazzzuta.travellog.utils.PhotoStorageHelper
 import java.io.File
 import java.util.UUID

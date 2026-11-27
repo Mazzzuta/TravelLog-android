@@ -28,12 +28,12 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.platform.LocalContext
+import com.mazzzuta.travellog.BuildConfig
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.mazzzuta.travellog.database.ThemeMode
+import com.mazzzuta.travellog.prefs.ThemeMode
 import com.mazzzuta.travellog.ui.theme.AppPalette
 import com.mazzzuta.travellog.ui.theme.Palettes
 import com.mazzzuta.travellog.utils.DateFormatOption
@@ -50,11 +50,6 @@ fun SettingsScreen(viewModel: SettingsViewModel = koinViewModel()) {
     var showAvatarDialog by rememberSaveable { mutableStateOf(false) }
     val avatarPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri != null) viewModel.setAvatar(uri)
-    }
-    val context = LocalContext.current
-    val version = remember(context) {
-        runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull() ?: "1.0.0" +
-        ""
     }
     var showTagsDialog by rememberSaveable { mutableStateOf(false) }
     var showResetDialog by rememberSaveable { mutableStateOf(false) }
@@ -221,7 +216,7 @@ fun SettingsScreen(viewModel: SettingsViewModel = koinViewModel()) {
         SettingsCard {
             Row(Modifier.fillMaxWidth().padding(16.dp), horizontalArrangement = Arrangement.SpaceBetween) {
                 Text("Версия", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
-                Text(version, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(BuildConfig.VERSION_NAME, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant, modifier = Modifier.padding(horizontal = 16.dp))
             Row(
@@ -301,7 +296,7 @@ fun SettingsScreen(viewModel: SettingsViewModel = koinViewModel()) {
         AlertDialog(
             onDismissRequest = { showAboutDialog = false },
             title = { Text("TravelLog") },
-            text = { Text("Дневник ваших путешествий с фотографиями и интерактивной картой картой.") },
+            text = { Text("Дневник ваших путешествий с фотографиями и интерактивной картой.") },
             confirmButton = { TextButton(onClick = { showAboutDialog = false }) { Text("Закрыть") } }
         )
     }

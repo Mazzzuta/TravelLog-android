@@ -18,6 +18,7 @@ import androidx.lifecycle.ViewModelStore
 import androidx.room.Room
 import androidx.test.platform.app.InstrumentationRegistry
 import com.mazzzuta.travellog.database.*
+import com.mazzzuta.travellog.prefs.UserPreferencesRepository
 import com.mazzzuta.travellog.ui.createentry.CreateEntryScreen
 import com.mazzzuta.travellog.ui.feed.EntryCard
 import com.mazzzuta.travellog.ui.feed.FeedScreen

@@ -141,6 +141,25 @@ class EntryRepositoryTest {
     }
 
     @Test
+    fun searchMatchesCyrillicSubstringsIgnoringCaseAndTreatsWildcardsLiterally() = runBlocking {
+        val titleMatch = repository.createEntry(
+            EntryEntity(title = "Москва_река", description = "Скидка 10%", date = 1),
+            emptyList(), emptyList(),
+        )
+        val descriptionMatch = repository.createEntry(
+            EntryEntity(title = "Маршрут", description = "Первая остановка — МОСКВА", date = 2),
+            emptyList(), emptyList(),
+        )
+        suspend fun matches(query: String) = repository.searchEntries(query).first().map { it.entry.id }
+
+        assertEquals(listOf(descriptionMatch, titleMatch), matches("москва"))
+        assertEquals(listOf(descriptionMatch, titleMatch), matches("оСкВ"))
+        assertEquals(listOf(titleMatch), matches("%"))
+        assertEquals(listOf(titleMatch), matches("_"))
+        assertTrue(matches("Казань").isEmpty())
+    }
+
+    @Test
     fun searchTripAndDatesWorkTogetherWithInclusiveBoundaries() = runBlocking {
         val original = repository.getEntryWithDetails(entryId).first()!!.entry
         val startId = repository.createEntry(original.copy(id = 0L, title = "До A", date = 1000L), emptyList(), emptyList())

@@ -24,8 +24,7 @@ interface EntryDao {
     @Transaction
     @Query("""
         SELECT * FROM entries 
-        WHERE (:query = '' OR title LIKE '%' || :query || '%' OR description LIKE '%' || :query || '%')
-        AND (:tripId IS NULL OR tripId = :tripId)
+        WHERE (:tripId IS NULL OR tripId = :tripId)
         AND (:onlyWithoutTrip = 0 OR tripId IS NULL)
         AND (:dateFrom IS NULL OR date >= :dateFrom)
         AND (:dateTo IS NULL OR date <= :dateTo)
@@ -34,8 +33,7 @@ interface EntryDao {
             CASE WHEN :sortBy = 'date_asc' THEN date END ASC,
             CASE WHEN :sortBy = 'title' THEN title END ASC
     """)
-    fun searchEntries(
-        query: String = "",
+    fun getFilteredEntries(
         tripId: Long? = null,
         dateFrom: Long? = null,
         dateTo: Long? = null,
@@ -64,12 +62,4 @@ interface EntryDao {
     """)
     suspend fun getStatisticsTotals(): StatisticsTotals
 
-    @Query("SELECT strftime('%Y-%m', date/1000, 'unixepoch') as month, COUNT(*) as count FROM entries GROUP BY month ORDER BY month")
-    fun getEntryCountByMonth(): Flow<List<MonthCount>>
-
-    @Query("SELECT COUNT(*) FROM entries")
-    fun getTotalEntriesCount(): Flow<Int>
-
-    @Query("SELECT COUNT(DISTINCT tripId) FROM entries")
-    fun getTotalTripsWithEntriesCount(): Flow<Int>
 }

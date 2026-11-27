@@ -1,6 +1,6 @@
 package com.mazzzuta.travellog.viewmodels
 
-import com.mazzzuta.travellog.database.UserPreferencesRepository
+import com.mazzzuta.travellog.prefs.UserPreferencesRepository
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.retryWhen
 import androidx.lifecycle.ViewModel

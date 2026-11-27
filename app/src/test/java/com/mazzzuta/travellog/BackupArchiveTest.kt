@@ -3,6 +3,8 @@ package com.mazzzuta.travellog
 import com.mazzzuta.travellog.backup.BackupArchive
 import com.mazzzuta.travellog.backup.BackupData
 import com.mazzzuta.travellog.database.*
+import com.mazzzuta.travellog.prefs.UserPrefs
+import com.mazzzuta.travellog.prefs.ThemeMode
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.File

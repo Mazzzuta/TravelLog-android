@@ -34,6 +34,7 @@ android {
     }
 
     buildFeatures {
+        buildConfig = true
         compose = true
     }
 }
@@ -58,23 +59,23 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
-    implementation("androidx.navigation:navigation-compose:2.8.5")
+    implementation(libs.androidx.navigation.compose)
 
-    implementation("androidx.room:room-runtime:2.7.0")
-    implementation("androidx.room:room-ktx:2.7.0")
-    ksp("androidx.room:room-compiler:2.7.0")
+    implementation(libs.room.runtime)
+    implementation(libs.room.ktx)
+    ksp(libs.room.compiler)
 
-    implementation("io.coil-kt.coil3:coil-compose:3.0.4")
+    implementation(libs.coil.compose)
 
-    implementation("org.maplibre.gl:android-sdk:11.8.0")
-    implementation("com.patrykandpatrick.vico:compose-m3:2.1.3")
-    implementation("com.google.android.gms:play-services-location:21.3.0")
+    implementation(libs.maplibre.android)
+    implementation(libs.vico.compose)
+    implementation(libs.play.services.location)
 
-    implementation("io.insert-koin:koin-androidx-compose:4.0.2")
+    implementation(libs.koin.compose)
 
-    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3")
+    implementation(libs.kotlinx.serialization.json)
 
-    implementation("androidx.compose.material:material-icons-extended:1.7.5")
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.9.0")
-    implementation("androidx.datastore:datastore-preferences:1.1.1")
+    implementation(libs.compose.material.icons.extended)
+    implementation(libs.kotlinx.coroutines.play.services)
+    implementation(libs.datastore.preferences)
 }

@@ -1,8 +1,8 @@
 package com.mazzzuta.travellog.ui.theme
 
 import androidx.compose.ui.graphics.Color
-import com.mazzzuta.travellog.database.ThemeMode
-import com.mazzzuta.travellog.database.UserPrefs
+import com.mazzzuta.travellog.prefs.ThemeMode
+import com.mazzzuta.travellog.prefs.UserPrefs
 
 data class AppPalette(
     val id: String,
@@ -58,6 +58,7 @@ object Palettes {
         Color(0xFFC88E9B), Color(0xFF50353E), Color(0xFF292929), Color(0xFF9ED5B3), Color(0xFFFFB4A8)
     )
     val BlackGraphite = AppPalette(
+        // Идентификатор сохранён для совместимости с настройками и резервными копиями.
         "electric_blue", "Чёрный графит", true,
         Color(0xFF050505), Color(0xFF191919), Color(0xFF424242), Color(0xFFF5F5F5), Color(0xFFB8B8B8),
         Color(0xFFD6D6D6), Color(0xFF333333), Color(0xFF0A0A0A), Color(0xFFA8C7B3), Color(0xFFFFB4A8)

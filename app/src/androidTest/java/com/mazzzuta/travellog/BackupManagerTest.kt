@@ -9,6 +9,9 @@ import androidx.room.Room
 import androidx.test.platform.app.InstrumentationRegistry
 import com.mazzzuta.travellog.backup.*
 import com.mazzzuta.travellog.database.*
+import com.mazzzuta.travellog.prefs.UserPrefs
+import com.mazzzuta.travellog.prefs.UserPreferencesRepository
+import com.mazzzuta.travellog.prefs.ThemeMode
 import java.io.File
 import java.util.UUID
 import kotlinx.coroutines.*

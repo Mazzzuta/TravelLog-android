@@ -1,7 +1,7 @@
 package com.mazzzuta.travellog
 
 import android.app.Application
-import com.mazzzuta.travellog.database.UserPreferencesRepository
+import com.mazzzuta.travellog.prefs.UserPreferencesRepository
 import com.mazzzuta.travellog.di.appModule
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

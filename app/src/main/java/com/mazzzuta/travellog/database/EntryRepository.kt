@@ -1,6 +1,8 @@
 package com.mazzzuta.travellog.database
 
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.flowOn
 import androidx.room.withTransaction
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -20,8 +22,16 @@ class EntryRepository(
         dateTo: Long? = null,
         sortBy: String = "date_desc",
         onlyWithoutTrip: Boolean = false,
-    ): Flow<List<EntryWithDetails>> =
-        entryDao.searchEntries(query, tripId, dateFrom, dateTo, sortBy, onlyWithoutTrip)
+    ): Flow<List<EntryWithDetails>> {
+        val entries = entryDao.getFilteredEntries(tripId, dateFrom, dateTo, sortBy, onlyWithoutTrip)
+        if (query.isEmpty()) return entries
+        return entries.map { rows ->
+            rows.filter { (entry) ->
+                entry.title.contains(query, ignoreCase = true) ||
+                    entry.description.contains(query, ignoreCase = true)
+            }
+        }.flowOn(Dispatchers.Default)
+    }
 
     fun getEntryWithDetails(entryId: Long): Flow<EntryWithDetails?> =
         entryDao.getEntryWithDetails(entryId)
@@ -71,9 +81,6 @@ class EntryRepository(
     }
     suspend fun deleteEntry(entry: EntryEntity) = entryDao.delete(entry)
 
-    fun getEntryCountByMonth(): Flow<List<MonthCount>> = entryDao.getEntryCountByMonth()
-    fun getTotalEntriesCount(): Flow<Int> = entryDao.getTotalEntriesCount()
-    fun getTagUsageStats(): Flow<List<TagCount>> = tagDao.getTagUsageStats()
     fun getAllTags(): Flow<List<TagEntity>> = tagDao.getAllTags()
     suspend fun deleteTags(ids: List<Long>) = database.withTransaction {
         ids.chunked(900).forEach { tagDao.deleteTags(it) }

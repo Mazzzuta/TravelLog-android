@@ -1,6 +1,7 @@
 package com.mazzzuta.travellog.backup
 
 import com.mazzzuta.travellog.database.*
+import com.mazzzuta.travellog.prefs.UserPrefs
 import java.io.File
 import java.io.InputStream
 import java.io.OutputStream

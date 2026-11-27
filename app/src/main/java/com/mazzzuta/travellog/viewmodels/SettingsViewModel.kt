@@ -2,13 +2,13 @@ package com.mazzzuta.travellog.viewmodels
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.mazzzuta.travellog.database.ThemeMode
+import com.mazzzuta.travellog.prefs.ThemeMode
 import com.mazzzuta.travellog.database.EntryRepository
 import com.mazzzuta.travellog.database.TagEntity
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import com.mazzzuta.travellog.database.UserPrefs
-import com.mazzzuta.travellog.database.UserPreferencesRepository
+import com.mazzzuta.travellog.prefs.UserPrefs
+import com.mazzzuta.travellog.prefs.UserPreferencesRepository
 import com.mazzzuta.travellog.ui.theme.AppPalette
 import com.mazzzuta.travellog.utils.DateFormatOption
 import com.mazzzuta.travellog.utils.PhotoCleanup

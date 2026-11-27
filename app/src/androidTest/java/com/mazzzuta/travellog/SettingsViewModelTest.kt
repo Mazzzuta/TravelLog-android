@@ -7,6 +7,7 @@ import androidx.lifecycle.ViewModelStore
 import androidx.room.Room
 import androidx.test.platform.app.InstrumentationRegistry
 import com.mazzzuta.travellog.database.*
+import com.mazzzuta.travellog.prefs.UserPreferencesRepository
 import com.mazzzuta.travellog.utils.*
 import com.mazzzuta.travellog.viewmodels.SettingsViewModel
 import java.io.IOException

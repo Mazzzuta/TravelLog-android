@@ -1,4 +1,4 @@
-package com.mazzzuta.travellog.database
+package com.mazzzuta.travellog.prefs
 
 import android.content.Context
 import android.app.ActivityManager
