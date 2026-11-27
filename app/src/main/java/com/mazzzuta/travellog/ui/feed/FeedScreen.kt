@@ -161,7 +161,21 @@ fun FeedScreen(
             }) { Text("Применить") }
         }, dismissButton = {
             TextButton(onClick = { showDateRange = false }) { Text("Отмена") }
-        }) { DateRangePicker(state = picker, modifier = Modifier.heightIn(max = 500.dp)) }
+        }) {
+            DateRangePicker(
+                state = picker,
+                modifier = Modifier.heightIn(max = 500.dp),
+                headline = {
+                    val format = LocalDateFormat.current
+                    val start = picker.selectedStartDateMillis?.let { formatDate(fromDatePickerMillis(it), format) }
+                    val end = picker.selectedEndDateMillis?.let { formatDate(fromDatePickerMillis(it), format) }
+                    Column(Modifier.padding(start = 24.dp, end = 8.dp)) {
+                        Text("С: ${start ?: "не выбрано"}", style = MaterialTheme.typography.titleMedium)
+                        Text("По: ${end ?: "не выбрано"}", style = MaterialTheme.typography.titleMedium)
+                    }
+                },
+            )
+        }
     }
 }
 
